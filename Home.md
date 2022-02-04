@@ -240,4 +240,4 @@ So, if the user selected the clientid '574920e2-8598-11ec-a8a3-0242ac120002' and
 
 **Different users will not see each others sessions.**
 
-Special care should be taken for the "anonymous" and "unauthenticated" users. These users are able to take over other users sessions, which can impose a security risk or denial of service to the broker (other user will be disconnected). 
+**important** Special care should be taken for the "anonymous" and "unauthenticated" users. These users are able to take over other users sessions, which can impose a security risk or denial of service to the broker (other user will be disconnected). 
