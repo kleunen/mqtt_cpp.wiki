@@ -202,7 +202,7 @@ In this example, users from group @g1 are allowed to publish any topic. Users u1
 ### Authorization of subscribe
 
 To allow users to subscribe to a specific topic, again entries with deny/allow can be specified:
-To give user access to publish to a certain topic, use an entry with type allow: 
+To give user access to subscribe to a certain topic, use an entry with type allow: 
 ````
 {
     "comment": "Specified users and groups are not allowed to subscribe on this topic",
