@@ -7,7 +7,7 @@ verbose=1
 auth_file=auth.json
 ````
 
-The auth file is in JSON format and specified both authentication (which users are allowed to connect to the broker) and authorization (what topics are each user allowed to publish / subscribe). Finally, for convenience, users can be joined in groups and authorization can be specified on a group basis. 
+The auth file is in JSON format and specified both authentication (which users are allowed to connect to the broker) and authorization (which topics each user is allowed to publish / subscribe). Finally, for convenience, users can be joined in groups and authorization can be specified on a group basis. 
 
 Special care should be taken when handling sessions, this is explained in section [ClientId and session handling](#clientid-and-session-handling). 
 
