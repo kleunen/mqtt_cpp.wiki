@@ -84,7 +84,7 @@ A complete example of the auth file is given here, different sections are explai
 
 When a user connects to the broker, it should authorize itself. For all methods, the username of the user is stored in the 'name' field. The name of the user can be any combination of characters, but can not start with the '@' symbol (this is reserved for groups). 
 
-Based on different methods, the user can be checked if allowed access to the broker:
+Based on different methods, the user can be allowed access to the broker:
 
 * **method=sha256** Using the sha256 method, the username/password the client supplies is checked against a hash stored in the auth file. An example configuration for using sha256 looks as follows:
 
