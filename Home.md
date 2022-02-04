@@ -147,7 +147,7 @@ Nonetheless, this method can be used as follows:
 
 * **method=unauthenticated** Finally, to catch users not being able to login (wrong username, wrong password), a catch-all method for unauthenticated users is added. 
 
-This allowes unauthenticated users to get access to certain topics as well:
+This allows unauthenticated users to get access to certain topics as well:
 
 ````JSON
 {
