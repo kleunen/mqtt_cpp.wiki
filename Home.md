@@ -182,7 +182,7 @@ To give user access to publish to a certain topic, use an entry with type allow:
 {
     "comment": "Specified users and groups are allowed to publish on this topic",
     "topic": "#",
-    "type": "deny",
+    "type": "allow",
     "pub": ["@g1"]
 }
 ````
