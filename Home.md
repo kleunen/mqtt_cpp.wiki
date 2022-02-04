@@ -1,4 +1,4 @@
-# Introduction to mqtt_cpp security
+# Introduction to mqtt_cpp broker security
 The mqtt_cpp broker allows access control to limit publish and subscribe to specific topics. Access control is configured through the auth file. The auth file can be specified through the command line of the broker or in the configuration ini file of the broker:
 
 ````
