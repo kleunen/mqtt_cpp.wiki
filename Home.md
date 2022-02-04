@@ -228,16 +228,16 @@ To give user access to subscribe to a certain topic, use an entry with type allo
 }
 ````
 
-In this example, users are able to subscribe to topic "subtopic_allow/#" or other topics below. They will receive messages published to these topics. They are not allowed to subscribe to "subtopic_deny/#" or topics below. They will not receive messages published to this topic. 
+In this example, users are able to subscribe to topic 'subtopic_allow/#' or other topics below. They will receive messages published to these topics. They are not allowed to subscribe to 'subtopic_deny/#' or topics below. They will not receive messages published to this topic. 
 
 **important**
-They are however allowed to subscribe to topic '#'. But they will only receive messages published to "subtopic_allow/#" and not "subtopic_deny/#". 
+They are however allowed to subscribe to topic '#'. But they will only receive messages published to 'subtopic_allow/#' and not 'subtopic_deny/#'. 
 
 # ClientId and session handling
 ClientIds are used by MQTT to allow continuing sessions for a client when it reconnects. Client specify an unique clientid when connecting, or when no clientid is specified, the broker generates a unique clientid. For security reasons, internally, the clientid of the user is combined with the username of the user. 
 
-So, if the user selected the clientid '574920e2-8598-11ec-a8a3-0242ac120002' and username "user", internally the mqtt cpp broker uses the combination (user, 574920e2-8598-11ec-a8a3-0242ac120002) as the session identifier. If a different user connects to the broker with the same clientid, a new unique session is generated for this user. 
+So, if the user selected the clientid '574920e2-8598-11ec-a8a3-0242ac120002' and username 'user', internally the mqtt cpp broker uses the combination (user, 574920e2-8598-11ec-a8a3-0242ac120002) as the session identifier. If a different user connects to the broker with the same clientid, a new unique session is generated for this user. 
 
 **Different users will not see each others sessions.**
 
-**important** Special care should be taken for the "anonymous" and "unauthenticated" users. These users are able to take over other users sessions, which can impose a security risk or denial of service to the broker (other user will be disconnected). 
+**important** Special care should be taken for the **anonymous** and **unauthenticated** users. These users are able to take over other users sessions, which can impose a security risk or denial of service to the broker (other user will be disconnected). 
