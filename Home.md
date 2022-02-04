@@ -90,6 +90,15 @@ Based on different methods, the user can be checked if allowed access to the bro
 }
 ````
 
+A hash is calculated using the specified salt password field. This can be calculated using the openssl cli tool:
+
+````
+echo -n "saltmypassword" | openssl sha256 
+(stdin)= 38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad
+````
+
+In this example the salt=salt, and password=mypassword, resulting in the hash=38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad
+
 * **method=client_cert** With this method, the clients certificate is validated. If the client supplies a valid certificate, the CNAME of the certificate is used as username. An example of a user validated using certificate:
 
 ````JSON
@@ -143,3 +152,59 @@ Users can be gived pub/sub access to specific topics. For convenience users can 
     }
 ]
 ````
+
+## Authorization 
+Using the authorization rules, users and groups can be given access to publish and subscribe to topics. Topics can be specified using topic filters, and may include '+' and '#' to match multiple topics. By default a user is not allowed to publish or subscribe any topic. 
+
+Publish/subscribe access is given to users by using authorization rules. Authorization rules are applied in the order that they are given. 
+
+### Authorization of publish
+
+To give user access to publish to a certain topic, use an entry with type allow: 
+````
+{
+    "comment": "Specified users and groups are allowed to publish on this topic",
+    "topic": "#",
+    "type": "deny",
+    "pub": ["@g1"]
+}
+````
+
+To deny access to a topic, use an entry with type deny:
+````
+{
+    "comment": "Specified users and groups are denied to subscribe and publish on this topic",
+    "topic": "sub/topic1",
+    "type": "deny",    
+    "pub": ["u1", "anonymous"]
+}
+````
+
+### Authorization of subscribe
+
+To allow users to subscribe to a specific topic, again entries with deny/allow can be specified:
+To give user access to publish to a certain topic, use an entry with type allow: 
+````
+{
+    "comment": "Specified users and groups are not allowed to subscribe on this topic",
+    "topic": "#",
+    "type": "deny",
+    "pub": ["@g1"]
+},
+{
+    "comment": "Specified users and groups are allowed to subscribe on this topic and topics below",
+    "topic": "subtopic_allow/#",
+    "type": "allow",
+    "pub": ["@g1"]
+},
+{
+    "comment": "Specified users and groups are not allowed to subscribe on this topic and topics below",
+    "topic": "subtopic_deny/#",
+    "type": "deny",
+    "pub": ["@g1"]
+},
+````
+
+In this example, users are able to subscribe to topic "subtopic_allow/#" or other topics below. They will receive messages published to these topics. They are not allowed to subscribe to "subtopic_deny/#" or topics below. They will not receive messages published to this topic. 
+
+They are however allowed to subscribe to topic '#'. However, they will only receive messages published to "subtopic_allow/#" and not "subtopic_deny/#". 
