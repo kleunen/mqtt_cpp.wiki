@@ -86,8 +86,9 @@ When a user connects to the broker, it should authorize itself. For all methods,
 
 Based on different methods, the user can be allowed access to the broker:
 
-* **method=sha256** Using the sha256 method, the username/password the client supplies is checked against a hash stored in the auth file. An example configuration for using sha256 looks as follows:
+* **method=sha256** Using the sha256 method, the username/password the client supplies is checked against a hash stored in the auth file. 
 
+An example configuration for using sha256 looks as follows:
 ````JSON
 {
     "comment": "Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)",
@@ -107,7 +108,9 @@ echo -n "saltmypassword" | openssl sha256
 
 In this example the salt=salt, and password=mypassword, resulting in the hash=38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad
 
-* **method=client_cert** With this method, the clients certificate is validated. If the client supplies a valid certificate, the CNAME of the certificate is used as username. An example of a user validated using certificate:
+* **method=client_cert** With this method, the clients certificate is validated. If the client supplies a valid certificate, the CNAME of the certificate is used as username and should match the "name" field in the authentication entry. 
+
+An example of a user validated using certificate:
 
 ````JSON
 {
@@ -117,7 +120,9 @@ In this example the salt=salt, and password=mypassword, resulting in the hash=38
 }
 ````
 
-* **method=anonymous** In case the client specifies no username/password while connecting, this method allows specifying the anonymous user. Only a single anonymous entry in the auth file can be specified:
+* **method=anonymous** In case the client specifies no username/password while connecting, this method allows specifying the anonymous user. 
+
+Only a single anonymous entry in the auth file can be specified:
 
 ````JSON
 {
@@ -127,7 +132,9 @@ In this example the salt=salt, and password=mypassword, resulting in the hash=38
 }
 ````
 
-* **method=plain_password** A plain password method is added for testing purposes, it allows validation against a password stored in plain text in the auth file. Note that is not recommended for production use! In case the auth file is leaked, passwords are breached! Nonetheless, this method can be used as follows:
+* **method=plain_password** A plain password method is added for testing purposes, it allows validation against a password stored in plain text in the auth file. Note that is not recommended for production use! In case the auth file is leaked, passwords are breached! 
+
+Nonetheless, this method can be used as follows:
 
 ````JSON
 {
@@ -138,7 +145,9 @@ In this example the salt=salt, and password=mypassword, resulting in the hash=38
 }
 ````
 
-* **method=unauthenticated** Finally, to catch users not being able to login (wrong username, wrong password), a catch-all method for unauthenticated users is added. This allowes unauthenticated users to get access to certain topics as well:
+* **method=unauthenticated** Finally, to catch users not being able to login (wrong username, wrong password), a catch-all method for unauthenticated users is added. 
+
+This allowes unauthenticated users to get access to certain topics as well:
 
 ````JSON
 {
