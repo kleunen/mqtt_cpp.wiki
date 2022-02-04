@@ -49,9 +49,9 @@ A complete example of the auth file is given here, different sections are explai
     }]
     ,
     "authorization": [{
-            "comment": "Specified users and groups are denied to publish on this topic",
+            "comment": "Specified users and groups are allowedto publish on this topic",
             "topic": "#",
-            "type": "deny",
+            "type": "allow",
             "pub": ["@g1"]
         }
         ,
