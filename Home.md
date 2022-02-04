@@ -7,9 +7,9 @@ verbose=1
 auth_file=auth.json
 ````
 
-The auth file is in JSON format and specified both authentication (which users are allowed to connect to the broker) and authorization (what topics are each user allowed to publish / subscribe). Finally, for convenience, users can be joined in a group and authorization can be specified on group basis. 
+The auth file is in JSON format and specified both authentication (which users are allowed to connect to the broker) and authorization (what topics are each user allowed to publish / subscribe). Finally, for convenience, users can be joined in groups and authorization can be specified on a group basis. 
 
-A complete example of the auth file is given here, different sections are explained below.
+Special care should be taken when handling session ids, this is explained in section [Client id handling](client-id-handling). A complete example of the auth file is given here, different sections are explained below.
 
 ````
 {
@@ -230,3 +230,10 @@ In this example, users are able to subscribe to topic "subtopic_allow/#" or othe
 
 **important**
 They are however allowed to subscribe to topic '#'. But they will only receive messages published to "subtopic_allow/#" and not "subtopic_deny/#". 
+
+# Client id handling
+Client ids are used by MQTT to allow continuing sessions for a client when it reconnects. Client specify an unique client id when connecting, or when no client id is specified, the broker generates a unique client id. For security reasons, internally, the client id of the user is prepended with the username of the user. 
+
+So, if the user selected the client id '574920e2-8598-11ec-a8a3-0242ac120002' and username "user", internally the mqtt cpp broker uses the combine (user, 574920e2-8598-11ec-a8a3-0242ac120002) as the client id. If a different user connects to the broker with the same client id, a new unique session is generated for this user. Different users will not see each others sessions. 
+
+Special care should be taken for the "anonymous" and "unauthenticated" users. These users are able to take over other users sessions which can impose a security risk or denial of service to the broker. 
