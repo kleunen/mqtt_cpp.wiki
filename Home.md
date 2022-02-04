@@ -158,7 +158,7 @@ This allows unauthenticated users to get access to certain topics as well:
 ````
 
 ## Groups
-Users can be gived pub/sub access to specific topics. For convenience users can be combined intro groups. A group name always starts with the '@' symbol and can be configured as follows:
+Users can be gived pub/sub access to specific topics. For convenience users can be combined into groups. A group name always starts with the '@' symbol and can be configured as follows:
 
 ````
 "group": [
