@@ -19,47 +19,55 @@ A complete example of the auth file is given here, different sections are explai
             "method": "sha256",
             "salt": "salt",
             "digest": "38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad"
-        },
+        }
+        ,
         {
             "comment": "Authenticates user by client certificate",
             "name": "u2",
             "method": "client_cert"
-        },
+        }
+        ,
         {
             "comment": "Handles all users that login without username / password",
             "name": "anonymous",
             "method": "anonymous"
-        },
+        }
+        ,
         {
             "comment": "Handles all users that are not authenticated (non-existing user, invalid password)",
             "name": "unauthenticated",
             "method": "unauthenticated"
         }
-    ],
+    ]
+    ,
     "group": [{
         "comment": "Users can be combined into groups, group name starts with @",
         "name": "@g1",
         "members": ["u1", "u2", "anonymous", "unauthenticated"]
-    }],
+    }]
+    ,
     "authorization": [{
             "comment": "Specified users and groups are denied to publish on this topic",
             "topic": "#",
             "type": "deny",
             "pub": ["@g1"]
-        },
+        }
+        ,
         {
             "comment": "Specified users and groups are denied to subscribe on this topic",
             "topic": "#",
             "type": "deny",
             "sub": ["@g1"]
-        },
+        }
+        ,
         {
             "comment": "Specified users and groups are allowed to subscribe and publish on this topic",
             "topic": "sub/#",
             "type": "allow",
             "sub": ["@g1"],
             "pub": ["@g1"]
-        },
+        }
+        ,
         {
             "comment": "Specified users and groups are denied to subscribe and publish on this topic",
             "topic": "sub/topic1",
@@ -190,21 +198,24 @@ To give user access to publish to a certain topic, use an entry with type allow:
     "topic": "#",
     "type": "deny",
     "pub": ["@g1"]
-},
+}
+,
 {
     "comment": "Specified users and groups are allowed to subscribe on this topic and topics below",
     "topic": "subtopic_allow/#",
     "type": "allow",
     "pub": ["@g1"]
-},
+}
+,
 {
     "comment": "Specified users and groups are not allowed to subscribe on this topic and topics below",
     "topic": "subtopic_deny/#",
     "type": "deny",
     "pub": ["@g1"]
-},
+}
 ````
 
 In this example, users are able to subscribe to topic "subtopic_allow/#" or other topics below. They will receive messages published to these topics. They are not allowed to subscribe to "subtopic_deny/#" or topics below. They will not receive messages published to this topic. 
 
-They are however allowed to subscribe to topic '#'. However, they will only receive messages published to "subtopic_allow/#" and not "subtopic_deny/#". 
+**important**
+They are however allowed to subscribe to topic '#'. But they will only receive messages published to "subtopic_allow/#" and not "subtopic_deny/#". 
