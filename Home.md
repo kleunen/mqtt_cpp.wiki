@@ -197,6 +197,8 @@ To deny access to a topic, use an entry with type deny:
 }
 ````
 
+In this example, users from group @g1 are allowed to publish any topic. Users u1 and anonymous, however, are not allowed to publish to "sub/topic1". 
+
 ### Authorization of subscribe
 
 To allow users to subscribe to a specific topic, again entries with deny/allow can be specified:
