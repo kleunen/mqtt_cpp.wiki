@@ -15,74 +15,74 @@ A complete example of the auth file is given here, different sections are explai
 
 ````YAML
 {
-	# Configure username/login
-	"authentication": [
-		{
-			# Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)
-			"name": "u1",
-			"method": "sha256",
-			"salt": "salt",
-			"digest": "38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad"
-		}
-		,
-		{
-			# Authenticates user by client certificate
-			"name": "u2",
-			"method": "client_cert",
-			"field": "CNAME"
-		}
-		,
-		{
-			# Handles all users that login without username / password
-			"name": "anonymous",
-			"method": "anonymous"
-		}
-		,
-		{
-			# Handles all users that are not authenticated (non-existing user, invalid password)
-			"name": "unauthenticated",
-			"method": "unauthenticated"
-		}
-	],
+    # Configure username/login
+    "authentication": [
+        {
+            # Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)
+            "name": "u1",
+            "method": "sha256",
+            "salt": "salt",
+            "digest": "38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad"
+        }
+        ,
+        {
+            # Authenticates user by client certificate
+            "name": "u2",
+            "method": "client_cert",
+            "field": "CNAME"
+        }
+        ,
+        {
+            # Handles all users that login without username / password
+            "name": "anonymous",
+            "method": "anonymous"
+        }
+        ,
+        {
+            # Handles all users that are not authenticated (non-existing user, invalid password)
+            "name": "unauthenticated",
+            "method": "unauthenticated"
+        }
+    ],
 
-	# Combine users into groups
-	"groups": [
-		{
-			# Users can be combined into groups, group name starts with @
-			"name": "@g1",
-			"members": ["u1", "u2", "anonymous", "unauthenticated"]
-		}
-	],
+    # Combine users into groups
+    "groups": [
+        {
+            # Users can be combined into groups, group name starts with @
+            "name": "@g1",
+            "members": ["u1", "u2", "anonymous", "unauthenticated"]
+        }
+    ],
 
-	# Give access to topics
-	"authorization": [
-		{
-			# Specified users and groups are denied to publish on this topic
-			"topic": "#",
-			"deny": { "pub": ["@g1"] }
-		},
-		{
-			# Specified users and groups are denied to subscribe on this topic"
-			"topic": "#",
-			"deny": { "sub": ["@g1"] }
-		},
-		{
-			# Specified users and groups are allowed to subscribe and publish on this topic"
-			"topic": "sub/#",
-			"allow": {
-				"sub": ["@g1"],
-				"pub": ["@g1"]
-			}
-		},
-		{
-			# Specified users and groups are denied to subscribe and publish on this topic
-			"topic": "sub/topic1",
-			"deny": {
-				"sub": ["u1", "anonymous"],
-				"pub": ["u1", "anonymous"]
-			}
-		}
-	]	 
+    # Give access to topics
+    "authorization": [
+        {
+            # Specified users and groups are denied to publish on this topic
+            "topic": "#",
+            "deny": { "pub": ["@g1"] }
+        },
+        {
+            # Specified users and groups are denied to subscribe on this topic"
+            "topic": "#",
+            "deny": { "sub": ["@g1"] }
+        },
+        {
+            # Specified users and groups are allowed to subscribe and publish on this topic"
+            "topic": "sub/#",
+            "allow": {
+                "sub": ["@g1"],
+                "pub": ["@g1"]
+            }
+        },
+        {
+            # Specified users and groups are denied to subscribe and publish on this topic
+            "topic": "sub/topic1",
+            "deny": {
+                "sub": ["u1", "anonymous"],
+                "pub": ["u1", "anonymous"]
+            }
+        }
+    ]    
 } 
 ````
 
@@ -208,7 +208,7 @@ In this example, users from group @g1 are allowed to publish any topic. Users u1
 
 To allow users to subscribe to a specific topic, again entries with deny/allow can be specified:
 To give user access to subscribe to a certain topic, use an entry with type allow: 
-````
+````YAML
 {
     # Specified users and groups are not allowed to subscribe on this topic
     "topic": "#",
