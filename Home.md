@@ -13,7 +13,7 @@ Special care should be taken when handling sessions, this is explained in sectio
 
 A complete example of the auth file is given here, different sections are explained below.
 
-````
+````YAML
 {
 	# Configure username/login
 	"authentication": [
@@ -96,7 +96,7 @@ Based on different methods, the user can be allowed access to the broker:
 * **method=sha256** Using the sha256 method, the username/password the client supplies is checked against a hash stored in the auth file. 
 
 An example configuration for using sha256 looks as follows:
-````JSON
+````YAML
 {
     # Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)
     "name": "u1",
@@ -119,7 +119,7 @@ In this example the salt=salt, and password=mypassword, resulting in the hash=38
 
 An example of a user validated using certificate:
 
-````JSON
+````YAML
 {
     # Authenticates user by client certificate
     "name": "u2",
@@ -131,7 +131,7 @@ An example of a user validated using certificate:
 
 Only a single anonymous entry in the auth file can be specified:
 
-````JSON
+````YAML
 {
     # Handles all users that login without username / password
     "name": "anonymous",
@@ -143,7 +143,7 @@ Only a single anonymous entry in the auth file can be specified:
 
 Nonetheless, this method can be used as follows:
 
-````JSON
+````YAML
 {
     # For debugging purposes a plain text can be used
     "name": "username",
@@ -156,7 +156,7 @@ Nonetheless, this method can be used as follows:
 
 This allows unauthenticated users to get access to certain topics as well:
 
-````JSON
+````YAML
 {
     # Handles all users that are not authenticated (non-existing user, invalid password)
     "name": "unauthenticated",
@@ -167,7 +167,7 @@ This allows unauthenticated users to get access to certain topics as well:
 ## Groups
 Users can be gived pub/sub access to specific topics. For convenience users can be combined into groups. A group name always starts with the '@' symbol and can be configured as follows:
 
-````
+````YAML
 "groups": [
     {
         # Users can be combined into groups, group name starts with @
@@ -185,18 +185,18 @@ Publish/subscribe access is given to users by using authorization rules. Authori
 ### Authorization of publish
 
 To give user access to publish to a certain topic, use an entry with type allow: 
-````
+````YAML
 {
-    "comment": "Specified users and groups are allowed to publish on this topic",
+    # Specified users and groups are allowed to publish on this topic
     "topic": "#",
     "allow": { "pub": ["@g1"] }
 }
 ````
 
 To deny access to a topic, use an entry with type deny:
-````
+````YAML
 {
-    "comment": "Specified users and groups are denied to subscribe and publish on this topic",
+    # Specified users and groups are denied to subscribe and publish on this topic
     "topic": "sub/topic1",
     "deny": { "pub": ["u1", "anonymous"] }
 }
@@ -222,7 +222,7 @@ To give user access to subscribe to a certain topic, use an entry with type allo
 }
 ,
 {
-    "comment": "Specified users and groups are not allowed to subscribe on this topic and topics below",
+    # Specified users and groups are not allowed to subscribe on this topic and topics below
     "topic": "subtopic_deny/#",
     "deny": { "pub": ["@g1"] }
 }
