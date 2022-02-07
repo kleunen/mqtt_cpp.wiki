@@ -15,70 +15,75 @@ A complete example of the auth file is given here, different sections are explai
 
 ````
 {
-    "authentication": [{
-            "comment": "Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)",
-            "name": "u1",
-            "method": "sha256",
-            "salt": "salt",
-            "digest": "38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad"
-        }
-        ,
-        {
-            "comment": "Authenticates user by client certificate",
-            "name": "u2",
-            "method": "client_cert"
-        }
-        ,
-        {
-            "comment": "Handles all users that login without username / password",
-            "name": "anonymous",
-            "method": "anonymous"
-        }
-        ,
-        {
-            "comment": "Handles all users that are not authenticated (non-existing user, invalid password)",
-            "name": "unauthenticated",
-            "method": "unauthenticated"
-        }
-    ]
-    ,
-    "group": [{
-        "comment": "Users can be combined into groups, group name starts with @",
-        "name": "@g1",
-        "members": ["u1", "u2", "anonymous", "unauthenticated"]
-    }]
-    ,
-    "authorization": [{
-            "comment": "Specified users and groups are allowedto publish on this topic",
-            "topic": "#",
-            "type": "allow",
-            "pub": ["@g1"]
-        }
-        ,
-        {
-            "comment": "Specified users and groups are denied to subscribe on this topic",
-            "topic": "#",
-            "type": "deny",
-            "sub": ["@g1"]
-        }
-        ,
-        {
-            "comment": "Specified users and groups are allowed to subscribe and publish on this topic",
-            "topic": "sub/#",
-            "type": "allow",
-            "sub": ["@g1"],
-            "pub": ["@g1"]
-        }
-        ,
-        {
-            "comment": "Specified users and groups are denied to subscribe and publish on this topic",
-            "topic": "sub/topic1",
-            "type": "deny",
-            "sub": ["u1", "anonymous"],
-            "pub": ["u1", "anonymous"]
-        }
-    ]
-}
+	# Configure username/login
+	"authentication": [
+		{
+			# Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)
+			"name": "u1",
+			"method": "sha256",
+			"salt": "salt",
+			"digest": "38ea2e5e88fcd692fe177c6cada15e9b2db6e70bee0a0d6678c8d3b2a9aae2ad"
+		}
+		,
+		{
+			# Authenticates user by client certificate
+			"name": "u2",
+			"method": "client_cert",
+			"field": "CNAME"
+		}
+		,
+		{
+			# Handles all users that login without username / password
+			"name": "anonymous",
+			"method": "anonymous"
+		}
+		,
+		{
+			# Handles all users that are not authenticated (non-existing user, invalid password)
+			"name": "unauthenticated",
+			"method": "unauthenticated"
+		}
+	],
+
+	# Combine users into groups
+	"groups": [
+		{
+			# Users can be combined into groups, group name starts with @
+			"name": "@g1",
+			"members": ["u1", "u2", "anonymous", "unauthenticated"]
+		}
+	],
+
+	# Give access to topics
+	"authorization": [
+		{
+			# Specified users and groups are denied to publish on this topic
+			"topic": "#",
+			"deny": { "pub": ["@g1"] }
+		},
+		{
+			# Specified users and groups are denied to subscribe on this topic"
+			"topic": "#",
+			"deny": { "sub": ["@g1"] }
+		},
+		{
+			# Specified users and groups are allowed to subscribe and publish on this topic"
+			"topic": "sub/#",
+			"allow": {
+				"sub": ["@g1"],
+				"pub": ["@g1"]
+			}
+		},
+		{
+			# Specified users and groups are denied to subscribe and publish on this topic
+			"topic": "sub/topic1",
+			"deny": {
+				"sub": ["u1", "anonymous"],
+				"pub": ["u1", "anonymous"]
+			}
+		}
+	]	 
+} 
 ````
 
 
@@ -93,7 +98,7 @@ Based on different methods, the user can be allowed access to the broker:
 An example configuration for using sha256 looks as follows:
 ````JSON
 {
-    "comment": "Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)",
+    # Authenticates user by password using sha256 hash and specified salt for password sha256(salt + password)
     "name": "u1",
     "method": "sha256",
     "salt": "salt",
@@ -116,7 +121,7 @@ An example of a user validated using certificate:
 
 ````JSON
 {
-    "comment": "Authenticates user by client certificate",
+    # Authenticates user by client certificate
     "name": "u2",
     "method": "client_cert"    
 }
@@ -128,7 +133,7 @@ Only a single anonymous entry in the auth file can be specified:
 
 ````JSON
 {
-    "comment": "Handles all users that login without username / password",
+    # Handles all users that login without username / password
     "name": "anonymous",
     "method": "anonymous"
 }
@@ -140,7 +145,7 @@ Nonetheless, this method can be used as follows:
 
 ````JSON
 {
-    "comment": "For debugging purposes a plain text can be used",
+    # For debugging purposes a plain text can be used
     "name": "username",
     "method": "plain_password",
     "password": "secret"
@@ -153,7 +158,7 @@ This allows unauthenticated users to get access to certain topics as well:
 
 ````JSON
 {
-    "comment": "Handles all users that are not authenticated (non-existing user, invalid password)",
+    # Handles all users that are not authenticated (non-existing user, invalid password)
     "name": "unauthenticated",
     "method": "unauthenticated"
 }
@@ -163,9 +168,9 @@ This allows unauthenticated users to get access to certain topics as well:
 Users can be gived pub/sub access to specific topics. For convenience users can be combined into groups. A group name always starts with the '@' symbol and can be configured as follows:
 
 ````
-"group": [
+"groups": [
     {
-        "comment": "Users can be combined into groups, group name starts with @",
+        # Users can be combined into groups, group name starts with @
         "name": "@g1",
         "members": ["u1", "u2", "anonymous", "unauthenticated"]
     }
@@ -184,8 +189,7 @@ To give user access to publish to a certain topic, use an entry with type allow:
 {
     "comment": "Specified users and groups are allowed to publish on this topic",
     "topic": "#",
-    "type": "allow",
-    "pub": ["@g1"]
+    "allow": { "pub": ["@g1"] }
 }
 ````
 
@@ -194,8 +198,7 @@ To deny access to a topic, use an entry with type deny:
 {
     "comment": "Specified users and groups are denied to subscribe and publish on this topic",
     "topic": "sub/topic1",
-    "type": "deny",    
-    "pub": ["u1", "anonymous"]
+    "deny": { "pub": ["u1", "anonymous"] }
 }
 ````
 
@@ -207,24 +210,21 @@ To allow users to subscribe to a specific topic, again entries with deny/allow c
 To give user access to subscribe to a certain topic, use an entry with type allow: 
 ````
 {
-    "comment": "Specified users and groups are not allowed to subscribe on this topic",
+    # Specified users and groups are not allowed to subscribe on this topic
     "topic": "#",
-    "type": "deny",
-    "pub": ["@g1"]
+    "deny": {"pub": ["@g1"] }
 }
 ,
 {
-    "comment": "Specified users and groups are allowed to subscribe on this topic and topics below",
+    # Specified users and groups are allowed to subscribe on this topic and topics below
     "topic": "subtopic_allow/#",
-    "type": "allow",
-    "pub": ["@g1"]
+    "allow": { "pub": ["@g1"] }
 }
 ,
 {
     "comment": "Specified users and groups are not allowed to subscribe on this topic and topics below",
     "topic": "subtopic_deny/#",
-    "type": "deny",
-    "pub": ["@g1"]
+    "deny": { "pub": ["@g1"] }
 }
 ````
 
